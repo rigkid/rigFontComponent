@@ -1,7 +1,6 @@
 #include "rigFontComponent.h"
 
 #include "core/RigKitEngine.h"
-#include "core/pack/MPack.h"
 #include "core/pack/PackRegistry.h"
 #include "ecs/MEcs.h"
 #include "CFontAnchor.h"
@@ -15,8 +14,6 @@
 #include "CFontKern.h"
 #include "CFontLayer.h"
 #include "CFontMaster.h"
-#include "FontSerializers.h"
-#include "rigProject.h"
 
 #include <spdlog/spdlog.h>
 
@@ -51,14 +48,7 @@ void rigFontComponent::setup() {
 	ecs->registerComponent<ecs::CFontCell>("FontCell", true);
 	ecs->registerComponent<ecs::CFontMaster>("FontMaster", true);
 
-	if (auto* packs = engine->getPackManager()) {
-		if (auto doc = std::dynamic_pointer_cast<rigProject>(packs->getPack("rigProject"))) {
-			font::registerProjectSerializers(doc->serializer().registry());
-			spdlog::info("[rigFontComponent] registered font codecs on rigProject");
-		} else {
-			spdlog::warn("[rigFontComponent] rigProject not loaded - font .rig codecs skipped");
-		}
-	}
+	// .rig codecs for these PODs are filed by rigFont (the code pack).
 }
 
 } // namespace rigkit
