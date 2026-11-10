@@ -7,7 +7,7 @@
 #include "CFontAxis.h"
 #include "CFontCell.h"
 #include "CFontComponent.h"
-#include "CFontFace.h"
+#include "CFontFaceSource.h"
 #include "CFontGlyph.h"
 #include "CFontGroup.h"
 #include "CFontKern.h"
@@ -69,10 +69,10 @@ std::string jsonString(const ordered_json& j, const char* key, const std::string
 }
 
 bool serializeFace(entt::registry& reg, entt::entity e, ordered_json& j) {
-	if (!reg.all_of<ecs::CFontFace>(e)) {
+	if (!reg.all_of<ecs::CFontFaceSource>(e)) {
 		return false;
 	}
-	const auto& f = reg.get<ecs::CFontFace>(e);
+	const auto& f = reg.get<ecs::CFontFaceSource>(e);
 	if (!f.family.empty()) {
 		j["family"] = f.family;
 	}
@@ -111,9 +111,9 @@ bool serializeFace(entt::registry& reg, entt::entity e, ordered_json& j) {
 }
 
 bool deserializeFace(entt::registry& reg, entt::entity e, const ordered_json& j) {
-	ecs::CFontFace f;
-	if (reg.all_of<ecs::CFontFace>(e)) {
-		f = reg.get<ecs::CFontFace>(e);
+	ecs::CFontFaceSource f;
+	if (reg.all_of<ecs::CFontFaceSource>(e)) {
+		f = reg.get<ecs::CFontFaceSource>(e);
 	}
 	f.family = j.value("family", f.family);
 	f.style = j.value("style", f.style);
@@ -134,7 +134,7 @@ bool deserializeFace(entt::registry& reg, entt::entity e, const ordered_json& j)
 	f.licenceUrl = j.value("licenceUrl", f.licenceUrl);
 	f.note = j.value("note", f.note);
 	f.features = jsonString(j, "features", f.features);
-	reg.emplace_or_replace<ecs::CFontFace>(e, std::move(f));
+	reg.emplace_or_replace<ecs::CFontFaceSource>(e, std::move(f));
 	return true;
 }
 
@@ -475,8 +475,8 @@ bool deserializeCell(entt::registry& reg, entt::entity e, const ordered_json& j)
 } // namespace
 
 void registerProjectSerializers(project::ComponentSerializerRegistry& registry) {
-	project::addSerializer<ecs::CFontFace>(registry, "FontFace", "rig.font.face", serializeFace,
-										   deserializeFace);
+	project::addSerializer<ecs::CFontFaceSource>(registry, "FontFaceSource", "rig.font.face",
+												 serializeFace, deserializeFace);
 	project::addSerializer<ecs::CFontLayer>(registry, "FontLayer", "rig.font.layer", serializeLayer,
 											deserializeLayer);
 	project::addSerializer<ecs::CFontGlyph>(registry, "FontGlyph", "rig.font.glyph", serializeGlyph,

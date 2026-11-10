@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "author": "Rigkid",
   "license": "MIT Rigkid Contributors",
-  "description": "UFO source PODs (CFontFace / glyph / kern / ...). DATA ONLY. Speaks rig.font.*",
+  "description": "UFO source PODs (CFontFaceSource / glyph / kern / ...). DATA ONLY. Speaks rig.font.*",
   "dependencies": [
     {
       "name": "rigComponent",

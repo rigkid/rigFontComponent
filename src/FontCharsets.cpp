@@ -1,6 +1,6 @@
 #include "FontCharsets.h"
 
-#include "CFontFace.h"
+#include "CFontFaceSource.h"
 #include "CFontGlyph.h"
 #include "CFontLayer.h"
 #include "CName.h"
@@ -123,8 +123,8 @@ int generateCharset(MEcs& ecs, const Charset& cs, entt::entity layer) {
 		}
 	}
 	float width = 500.f;
-	for (auto e : ecs.registry().view<ecs::CFontFace>()) {
-		width = std::round(ecs.registry().get<ecs::CFontFace>(e).unitsPerEm * 0.5f);
+	for (auto e : ecs.registry().view<ecs::CFontFaceSource>()) {
+		width = std::round(ecs.registry().get<ecs::CFontFaceSource>(e).unitsPerEm * 0.5f);
 		break;
 	}
 	int made = 0;

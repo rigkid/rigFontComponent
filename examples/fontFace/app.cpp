@@ -8,7 +8,7 @@
 #include "packs/rigImGui/src/PropertiesWindow.h"
 #include "packs/rigImGui/src/rigImGui.h"
 #include "packs/rigProject/src/rigProject.h"
-#include "CFontFace.h"
+#include "CFontFaceSource.h"
 #include "CFontGlyph.h"
 #include "CFontLayer.h"
 #include "CName.h"
@@ -21,7 +21,7 @@
 FontFaceApp::FontFaceApp() { settings().appName = "fontFace"; }
 
 void FontFaceApp::setup() {
-	spdlog::info("fontFace - seed CFontFace, a default layer, and glyphs");
+	spdlog::info("fontFace - seed CFontFaceSource, a default layer, and glyphs");
 	m_engine->setClearColor(0.12f, 0.14f, 0.18f, 1.f);
 
 	auto* packs = m_engine->getPackManager();
@@ -41,7 +41,7 @@ void FontFaceApp::setup() {
 	}
 
 	auto face = ecs->createEntity("LiveFace Regular");
-	rigkit::ecs::CFontFace facePod;
+	rigkit::ecs::CFontFaceSource facePod;
 	facePod.family = "LiveFace";
 	facePod.style = "Regular";
 	facePod.unitsPerEm = 1000.f;

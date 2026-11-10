@@ -9,7 +9,7 @@
 #include "CFontAxis.h"
 #include "CFontCell.h"
 #include "CFontComponent.h"
-#include "CFontFace.h"
+#include "CFontFaceSource.h"
 #include "CFontGlyph.h"
 #include "CFontGroup.h"
 #include "CFontKern.h"
@@ -39,7 +39,7 @@ void rigFontComponent::setup() {
 		return;
 	}
 
-	ecs->registerComponent<ecs::CFontFace>("FontFace", true);
+	ecs->registerComponent<ecs::CFontFaceSource>("FontFaceSource", true);
 	ecs->registerComponent<ecs::CFontLayer>("FontLayer", true);
 	ecs->registerComponent<ecs::CFontGlyph>("FontGlyph", true);
 	ecs->registerComponent<ecs::CFontComponent>("FontComponent", true);

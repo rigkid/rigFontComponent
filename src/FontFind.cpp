@@ -2,7 +2,7 @@
 
 #include "CFontAnchor.h"
 #include "CFontComponent.h"
-#include "CFontFace.h"
+#include "CFontFaceSource.h"
 #include "CFontGlyph.h"
 #include "CFontGroup.h"
 #include "CFontKern.h"
@@ -46,8 +46,8 @@ void rewriteImportedRefs(MEcs& ecs, const std::unordered_map<std::string, entt::
 		const std::string n = ecs.entityName(it->second);
 		return n.empty() ? id : n;
 	};
-	for (auto e : ecs.registry().view<ecs::CFontFace>()) {
-		auto& face = ecs.registry().get<ecs::CFontFace>(e);
+	for (auto e : ecs.registry().view<ecs::CFontFaceSource>()) {
+		auto& face = ecs.registry().get<ecs::CFontFaceSource>(e);
 		if (!face.features.empty()) {
 			face.features = nameOf(face.features);
 		}
@@ -82,7 +82,7 @@ void ensureNames(MEcs& ecs) {
 		n.stableId = name;
 		ecs.addComponent<ecs::CName>(e, n);
 	};
-	for (auto e : ecs.registry().view<ecs::CFontFace>()) {
+	for (auto e : ecs.registry().view<ecs::CFontFaceSource>()) {
 		stamp(e);
 	}
 	for (auto e : ecs.registry().view<ecs::CFontLayer>()) {
@@ -224,7 +224,7 @@ void setKernPair(MEcs& ecs, const std::string& left, const std::string& right, f
 		return;
 	}
 	entt::entity face = entt::null;
-	for (auto e : ecs.registry().view<ecs::CFontFace>()) {
+	for (auto e : ecs.registry().view<ecs::CFontFaceSource>()) {
 		face = e;
 		break;
 	}

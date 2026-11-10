@@ -12,8 +12,10 @@ namespace ecs {
  * @brief Editable typeface metrics. Speaks `rig.font.face`.
  * @details UFO source face. Contours live on glyph entities as `CPath`.
  * `features` is a document / entity name pointing at a `CCode` `fea` buffer.
+ * Not `CFontFace` (rigComponent) - that is the compiled `rig.media.font_face`
+ * a canvas run looks up.
  */
-struct CFontFace {
+struct CFontFaceSource {
 	std::string family;
 	std::string style = "Regular";
 	float unitsPerEm = 1000.f;

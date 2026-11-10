@@ -32,7 +32,7 @@ add_library(${PACK_NAME} STATIC
 	src/FontFind.h
 	src/FontCharsets.cpp
 	src/FontCharsets.h
-	src/CFontFace.h
+	src/CFontFaceSource.h
 	src/CFontLayer.h
 	src/CFontMaster.h
 	src/CFontMaster.cpp

@@ -18,7 +18,7 @@ entt::entity findNamed(MEcs& ecs, const std::string& id);
 
 /**
  * @brief Rewrite Contract document ids on font refs to live entity names.
- * @details After `importContractJson` with codecs, `CFontFace.features` and
+ * @details After `importContractJson` with codecs, `CFontFaceSource.features` and
  * `CFontComponent.glyph` still hold document ids (`glyph-A`). This maps them
  * to `entityName` so later lookups use `findNamed`.
  */
