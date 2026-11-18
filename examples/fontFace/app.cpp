@@ -18,7 +18,9 @@
 
 #include <spdlog/spdlog.h>
 
-FontFaceApp::FontFaceApp() { settings().appName = "fontFace"; }
+FontFaceApp::FontFaceApp() {
+	settings().appName = "fontFace";
+}
 
 void FontFaceApp::setup() {
 	spdlog::info("fontFace - seed CFontFaceSource, a default layer, and glyphs");
