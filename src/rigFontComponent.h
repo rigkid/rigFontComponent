@@ -5,7 +5,7 @@
 namespace rigkit {
 
 /**
- * @brief UFO source PODs (`rig.font.*`). Data only.
+ * @brief UFO source PODs (@c rig.font\.*). Data only.
  */
 class rigFontComponent : public IPack {
   public:
