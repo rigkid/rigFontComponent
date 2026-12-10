@@ -15,10 +15,6 @@ endif()
 add_library(${PACK_NAME} STATIC
 	src/rigFontComponent.cpp
 	src/rigFontComponent.h
-	src/FontFind.cpp
-	src/FontFind.h
-	src/FontCharsets.cpp
-	src/FontCharsets.h
 	src/CFontFaceSource.h
 	src/CFontLayer.h
 	src/CFontMaster.h
